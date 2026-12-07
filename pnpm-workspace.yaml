@@ -1,0 +1,6 @@
+allowBuilds:
+  electron: true
+  esbuild: true
+  ffmpeg-static: true
+  protobufjs: false
+nodeLinker: hoisted
