@@ -6,7 +6,7 @@ $('video-process').addEventListener('click', async () => {
   if (activity.videoRunning || images.isRunning() || !video.videoFile) return;
   const manual = document.querySelector('input[name=video-area]:checked').value === 'manual';
   if (manual && !video.videoSelection) { $('video-notice').textContent = 'Select the logo area before processing.'; return; }
-  activity.videoRunning = true; const file = video.videoFile, selection = manual ? { ...videoSelection } : undefined, videoProcessors = [];
+  activity.videoRunning = true; const file = video.videoFile, selection = manual ? { ...video.videoSelection } : undefined, videoProcessors = [];
   const button = $('video-process'), started = Date.now(); let completedFrames = 0;
   button.disabled = true; button.setAttribute('aria-busy', 'true'); videoInput.disabled = true; $('video-clear').disabled = true; $('video-detect').disabled = true; $('video-region').disabled = true; $('process').disabled = true; images.render(); $('process').disabled = true;
   $('video-progress-area').hidden = false; $('video-progress').value = 0; $('video-progress-text').textContent = 'Preparing video…'; $('video-progress-count').textContent = ''; $('video-progress-time').textContent = '';

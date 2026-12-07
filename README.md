@@ -48,6 +48,10 @@ If Electron prints Node.js option errors instead of opening a window, check that
 
 Processing runs in a local worker and images are not uploaded. The approximately 28 MB MI-GAN model and FFmpeg tools are bundled with the application, so image and video processing do not require an internet connection. Intermediate video frames are streamed in memory; the encoded output is temporarily stored in the system temporary directory during processing and normally removed afterwards. Files are written only to the selected output folder. The destination path, filenames, and conversion dates are stored in `settings.json` under Electron's per-user application-data directory. Removing the app does not necessarily remove these per-user settings or your saved outputs.
 
+## Renderer structure
+
+The desktop renderer starts at `src/renderer/index.js`. Its modules separate navigation and settings (`settings.js`), image processing and comparison (`images.js` and `image-preview.js`), and video input, detection, selection and processing (`video.js` and the `video-*` modules). `dom.js` contains the shared element lookup helper. The image and video workers and the Electron main process remain in `src/`.
+
 ## Contributing
 
 Issues and pull requests are welcome. Run `pnpm test` and `pnpm build`, describe the change and how you verified it, and avoid sharing private images in public reports. This project is independent and is not affiliated with or endorsed by Google.
